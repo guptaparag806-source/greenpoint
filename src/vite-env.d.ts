@@ -1,0 +1,14 @@
+/// <reference types="vite/client" />
+
+interface ImportMetaEnv {
+  readonly VITE_FIREBASE_RTDB_URL?: string;
+  readonly VITE_API_URL?: string;
+  readonly VITE_MAPBOX_API_KEY?: string;
+  readonly VITE_MAPTILER_API_KEY?: string;
+  readonly VITE_GEOAPIFY_API_KEY?: string;
+  readonly VITE_GOOGLE_MAPS_API_KEY?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
+}

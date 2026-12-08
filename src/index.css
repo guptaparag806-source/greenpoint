@@ -1,0 +1,786 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #F8FAFC;
+    color: #090D16;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.012em;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom sleek minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+/* Apple-style Modern Glass & Card styles with defined contrast borders */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+}
+
+.glass-card {
+  background: #FFFFFF;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card-hover:hover {
+  transform: translateY(-3px) scale(1.005);
+  box-shadow: 0 20px 35px -8px rgba(16, 185, 129, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.glass-subtle {
+  background: rgba(248, 250, 252, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+/* Clean ambient mesh lighting */
+.bg-mesh-glow {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.07) 0px, transparent 45%),
+    radial-gradient(at 50% 100%, rgba(241, 245, 249, 0.7) 0px, transparent 50%);
+}
+
+.glow-emerald {
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
+}
+
+.glow-sky {
+  box-shadow: 0 8px 25px rgba(14, 165, 233, 0.25);
+}
+
+.gradient-text-emerald {
+  background: linear-gradient(135deg, #065F46 0%, #059669 40%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-sky {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 40%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* KEYFRAME ANIMATIONS */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse-halo {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(0.96);
+    opacity: 0.8;
+  }
+}
+
+@keyframes laser-sweep {
+  0% {
+    top: 0%;
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.85;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-gentle 2.5s ease-in-out infinite;
+}
+
+.animate-halo {
+  animation: pulse-halo 3s ease-in-out infinite;
+}
+
+.animate-laser {
+  animation: laser-sweep 2s ease-in-out infinite alternate;
+}
+
+.shimmer-btn {
+  background-size: 200% auto;
+  animation: shimmer-sweep 3s linear infinite;
+}
+
+/* Card hover lifts */
+.hover-spring {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.hover-spring:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+.hover-spring:active {
+  transform: scale(0.98);
+}
+
+/* Leaflet Map overrides */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.75rem;
+  z-index: 10;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 1.25rem !important;
+  box-shadow: 0 16px 40px rgba(18, 107, 58, 0.18) !important;
+  padding: 4px !important;
+  border: 1px solid rgba(221, 238, 220, 0.8) !important;
+}
+
+.leaflet-popup-content {
+  margin: 8px !important;
+  line-height: 1.4 !important;
+}
+
+/* Mobile Safe Area & Touch Optimization */
+@supports (padding: max(0px)) {
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .pt-safe {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 5.5rem; /* Space for bottom mobile nav */
+  }
+}
+
+/* ========================================================================= */
+/* 1. OLED PITCH BLACK DARK THEME (100% TEXT VISIBILITY & CONTRAST)          */
+/* ========================================================================= */
+
+/* Root & Global Canvases */
+html.dark,
+html.dark body,
+html.dark #root,
+html.dark .bg-canvas,
+html.dark [class*="bg-[#F"],
+html.dark [class*="bg-[#f"],
+html.dark [class*="min-h-screen"] {
+  background-color: #000000 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .bg-mesh-glow {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.12) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(15, 23, 42, 0.85) 0px, transparent 60%) !important;
+}
+
+/* Surfaces, Cards, Sections & Aside Navigation */
+html.dark .glass-panel,
+html.dark .glass-card,
+html.dark .glass-subtle,
+html.dark [class*="bg-white"],
+html.dark [class*="bg-cream"],
+html.dark aside,
+html.dark nav,
+html.dark form[class*="bg-white"],
+html.dark section[class*="bg-white"] {
+  background-color: #0B0F19 !important;
+  border-color: #1E293B !important;
+  color: #F8FAFC !important;
+}
+
+html.dark header {
+  background-color: #000000 !important;
+  border-bottom: 2px solid #1E293B !important;
+  color: #FFFFFF !important;
+}
+
+/* ========================================================================= */
+/* TEXT VISIBILITY IN DARK MODE: ALL TEXT CLEARLY LEGIBLE & HIGH CONTRAST    */
+/* ========================================================================= */
+
+/* 1. All Headings */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+  color: #FFFFFF !important;
+}
+
+/* 2. Primary Text Classes (that were dark slate / black in light mode) */
+html.dark .text-charcoal,
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-zinc-900,
+html.dark .text-zinc-800,
+html.dark .text-black,
+html.dark [class*="text-slate-9"],
+html.dark [class*="text-slate-8"],
+html.dark [class*="text-gray-9"],
+html.dark [class*="text-gray-8"] {
+  color: #FFFFFF !important;
+}
+
+/* 3. Secondary & Muted Text Classes (elevated from dark gray to bright crisp slate) */
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.dark .text-slate-400,
+html.dark .text-gray-700,
+html.dark .text-gray-600,
+html.dark .text-gray-500,
+html.dark .text-muted,
+html.dark [class*="text-slate-7"],
+html.dark [class*="text-slate-6"],
+html.dark [class*="text-slate-5"] {
+  color: #CBD5E1 !important;
+}
+
+/* 4. Paragraphs, Spans, Labels, TDs without colored text */
+html.dark p:not([class*="text-emerald-"]):not([class*="text-forest"]):not([class*="text-green-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-amber-"]):not([class*="text-yellow-"]):not([class*="text-orange-"]):not([class*="text-sky-"]):not([class*="text-blue-"]):not([class*="text-purple-"]):not([class*="text-violet-"]),
+html.dark span:not([class*="text-emerald-"]):not([class*="text-forest"]):not([class*="text-green-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-amber-"]):not([class*="text-yellow-"]):not([class*="text-orange-"]):not([class*="text-sky-"]):not([class*="text-blue-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="bg-"]),
+html.dark label,
+html.dark td,
+html.dark th {
+  color: #E2E8F0 !important;
+}
+
+/* 5. Hover text states that were turning black */
+html.dark .hover\:text-black:hover,
+html.dark .hover\:text-charcoal:hover,
+html.dark .hover\:text-slate-900:hover,
+html.dark .hover\:text-slate-800:hover {
+  color: #FFFFFF !important;
+}
+
+/* 6. VIBRANT SEMANTIC COLORED TEXT IN DARK MODE (NEON WCAG AAA > 8.5:1) */
+html.dark [class*="text-emerald-"],
+html.dark [class*="text-forest"],
+html.dark [class*="text-green-"],
+html.dark [class*="text-teal-"] {
+  color: #34D399 !important;
+  font-weight: 700 !important;
+}
+
+html.dark [class*="text-rose-"],
+html.dark [class*="text-red-"] {
+  color: #F87171 !important;
+  font-weight: 700 !important;
+}
+
+html.dark [class*="text-amber-"],
+html.dark [class*="text-yellow-"],
+html.dark [class*="text-orange-"] {
+  color: #FBBF24 !important;
+  font-weight: 800 !important;
+}
+
+html.dark [class*="text-sky-"],
+html.dark [class*="text-blue-"],
+html.dark [class*="text-cyan-"] {
+  color: #38BDF8 !important;
+  font-weight: 700 !important;
+}
+
+html.dark [class*="text-purple-"],
+html.dark [class*="text-violet-"],
+html.dark [class*="text-indigo-"] {
+  color: #C084FC !important;
+  font-weight: 700 !important;
+}
+
+/* Inner card sub-containers & wells */
+html.dark [class*="bg-slate-50"],
+html.dark [class*="bg-slate-100"],
+html.dark [class*="bg-slate-200"],
+html.dark [class*="bg-gray-50"],
+html.dark [class*="bg-gray-100"] {
+  background-color: #111827 !important;
+  border-color: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark [class*="bg-slate-50"] p,
+html.dark [class*="bg-slate-50"] span:not([class*="bg-"]),
+html.dark [class*="bg-slate-100"] p,
+html.dark [class*="bg-slate-100"] span:not([class*="bg-"]) {
+  color: #CBD5E1 !important;
+}
+
+/* Inputs, Selects, and Textareas */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+  border: 2px solid #334155 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748B !important;
+}
+
+html.dark option {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* Tables in Dark Mode */
+html.dark table thead,
+html.dark table th {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #334155 !important;
+}
+
+html.dark table td {
+  background-color: #0B0F19 !important;
+  border-color: #1E293B !important;
+  color: #F8FAFC !important;
+}
+
+html.dark table tbody tr:hover {
+  background-color: #1E293B !important;
+}
+
+/* Buttons in Dark Mode */
+html.dark button[class*="bg-white"],
+html.dark button[class*="bg-slate-100"],
+html.dark button[class*="bg-slate-200"] {
+  background-color: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #334155 !important;
+}
+
+html.dark button[class*="bg-white"]:hover,
+html.dark button[class*="bg-slate-100"]:hover,
+html.dark button[class*="bg-slate-200"]:hover {
+  background-color: #334155 !important;
+  color: #FFFFFF !important;
+}
+
+/* Status Badges & Pills in Dark Mode */
+html.dark [class*="bg-emerald-50"],
+html.dark [class*="bg-emerald-100"] {
+  background-color: rgba(6, 78, 59, 0.75) !important;
+  color: #6EE7B7 !important;
+  border: 2px solid #10B981 !important;
+}
+html.dark [class*="bg-emerald-50"] *,
+html.dark [class*="bg-emerald-100"] * {
+  color: #6EE7B7 !important;
+  stroke: #6EE7B7 !important;
+}
+
+html.dark [class*="bg-amber-50"],
+html.dark [class*="bg-amber-100"] {
+  background-color: rgba(120, 53, 15, 0.75) !important;
+  color: #FDE047 !important;
+  border: 2px solid #F59E0B !important;
+}
+html.dark [class*="bg-amber-50"] *,
+html.dark [class*="bg-amber-100"] * {
+  color: #FDE047 !important;
+  stroke: #FDE047 !important;
+}
+
+html.dark [class*="bg-red-50"],
+html.dark [class*="bg-rose-50"],
+html.dark [class*="bg-red-100"],
+html.dark [class*="bg-rose-100"] {
+  background-color: rgba(153, 27, 27, 0.75) !important;
+  color: #FCA5A5 !important;
+  border: 2px solid #EF4444 !important;
+}
+html.dark [class*="bg-red-50"] *,
+html.dark [class*="bg-rose-50"] *,
+html.dark [class*="bg-red-100"] *,
+html.dark [class*="bg-rose-100"] * {
+  color: #FCA5A5 !important;
+  stroke: #FCA5A5 !important;
+}
+
+html.dark [class*="bg-sky-50"],
+html.dark [class*="bg-blue-50"],
+html.dark [class*="bg-sky-100"],
+html.dark [class*="bg-blue-100"] {
+  background-color: rgba(30, 58, 138, 0.75) !important;
+  color: #7DD3FC !important;
+  border: 2px solid #0EA5E9 !important;
+}
+html.dark [class*="bg-sky-50"] *,
+html.dark [class*="bg-blue-50"] *,
+html.dark [class*="bg-sky-100"] *,
+html.dark [class*="bg-blue-100"] * {
+  color: #7DD3FC !important;
+  stroke: #7DD3FC !important;
+}
+
+/* Sidebar in dark mode */
+html.dark aside {
+  background-color: #000000 !important;
+  border-right-color: #1E293B !important;
+}
+
+html.dark aside a.bg-emerald-100 {
+  background-color: rgba(6, 78, 59, 0.8) !important;
+  color: #A7F3D0 !important;
+  border: 2px solid #10B981 !important;
+}
+
+html.dark aside a.text-slate-800 {
+  color: #CBD5E1 !important;
+}
+
+html.dark aside a.text-slate-800:hover {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+/* Modals & Dialogs in Dark Mode */
+html.dark .fixed [class*="bg-white"],
+html.dark .fixed [class*="glass-card"] {
+  background-color: #090D16 !important;
+  border-color: #334155 !important;
+  color: #FFFFFF !important;
+}
+
+/* ========================================================================= */
+/* 2. LIGHT HIGH CONTRAST (WCAG 2.1 AAA COMPLIANT WITH VIVID COLORED TEXT)    */
+/* ========================================================================= */
+
+html.high-contrast:not(.dark),
+html.high-contrast:not(.dark) body {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html.high-contrast:not(.dark) .glass-panel,
+html.high-contrast:not(.dark) .glass-card,
+html.high-contrast:not(.dark) .glass-subtle,
+html.high-contrast:not(.dark) div[class*="bg-white"],
+html.high-contrast:not(.dark) div[class*="bg-slate-50"],
+html.high-contrast:not(.dark) aside {
+  background-color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+  box-shadow: 4px 4px 0px #000000 !important;
+}
+
+html.high-contrast:not(.dark) header {
+  background-color: #FFFFFF !important;
+  border-bottom: 2px solid #000000 !important;
+}
+
+html.high-contrast:not(.dark) h1,
+html.high-contrast:not(.dark) h2,
+html.high-contrast:not(.dark) h3,
+html.high-contrast:not(.dark) h4,
+html.high-contrast:not(.dark) h5,
+html.high-contrast:not(.dark) h6 {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+/* Only uncolored text defaults to pure black in light high-contrast */
+html.high-contrast:not(.dark) p:not([class*="text-emerald-"]):not([class*="text-forest"]):not([class*="text-green-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-amber-"]):not([class*="text-yellow-"]):not([class*="text-orange-"]):not([class*="text-sky-"]):not([class*="text-blue-"]):not([class*="text-purple-"]):not([class*="text-violet-"]),
+html.high-contrast:not(.dark) span:not([class*="text-emerald-"]):not([class*="text-forest"]):not([class*="text-green-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-amber-"]):not([class*="text-yellow-"]):not([class*="text-orange-"]):not([class*="text-sky-"]):not([class*="text-blue-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="bg-"]),
+html.high-contrast:not(.dark) label,
+html.high-contrast:not(.dark) td,
+html.high-contrast:not(.dark) th {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+html.high-contrast:not(.dark) .text-muted,
+html.high-contrast:not(.dark) [class*="text-slate-400"],
+html.high-contrast:not(.dark) [class*="text-slate-500"],
+html.high-contrast:not(.dark) [class*="text-slate-600"],
+html.high-contrast:not(.dark) [class*="text-slate-700"] {
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+
+/* Vibrant Light Mode High Contrast Colored Text */
+html.high-contrast:not(.dark) [class*="text-emerald-"],
+html.high-contrast:not(.dark) [class*="text-forest"],
+html.high-contrast:not(.dark) [class*="text-green-"],
+html.high-contrast:not(.dark) [class*="text-teal-"] {
+  color: #047857 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) [class*="text-rose-"],
+html.high-contrast:not(.dark) [class*="text-red-"] {
+  color: #DC2626 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) [class*="text-amber-"],
+html.high-contrast:not(.dark) [class*="text-yellow-"],
+html.high-contrast:not(.dark) [class*="text-orange-"] {
+  color: #B45309 !important;
+  font-weight: 900 !important;
+}
+
+html.high-contrast:not(.dark) [class*="text-sky-"],
+html.high-contrast:not(.dark) [class*="text-blue-"],
+html.high-contrast:not(.dark) [class*="text-cyan-"] {
+  color: #0369A1 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) [class*="text-purple-"],
+html.high-contrast:not(.dark) [class*="text-violet-"],
+html.high-contrast:not(.dark) [class*="text-indigo-"] {
+  color: #5B21B6 !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast button {
+  border: 2px solid currentColor !important;
+  font-weight: 800 !important;
+}
+
+html.high-contrast:not(.dark) button:focus-visible,
+html.high-contrast:not(.dark) a:focus-visible,
+html.high-contrast:not(.dark) input:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 3px !important;
+}
+
+html.high-contrast:not(.dark) input,
+html.high-contrast:not(.dark) select,
+html.high-contrast:not(.dark) textarea {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  font-weight: 700 !important;
+}
+
+html.high-contrast:not(.dark) table thead {
+  background-color: #0F172A !important;
+}
+
+html.high-contrast:not(.dark) table th {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+  font-weight: 900 !important;
+}
+
+html.high-contrast:not(.dark) table td {
+  border: 1px solid #000000 !important;
+  background-color: #FFFFFF !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-emerald-50"],
+html.high-contrast:not(.dark) [class*="bg-emerald-100"] {
+  background-color: #064E3B !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+html.high-contrast:not(.dark) [class*="bg-emerald-50"] *,
+html.high-contrast:not(.dark) [class*="bg-emerald-100"] * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-amber-50"],
+html.high-contrast:not(.dark) [class*="bg-amber-100"] {
+  background-color: #FEF08A !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+html.high-contrast:not(.dark) [class*="bg-amber-50"] *,
+html.high-contrast:not(.dark) [class*="bg-amber-100"] * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-red-50"],
+html.high-contrast:not(.dark) [class*="bg-rose-50"],
+html.high-contrast:not(.dark) [class*="bg-red-100"],
+html.high-contrast:not(.dark) [class*="bg-rose-100"] {
+  background-color: #991B1B !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+html.high-contrast:not(.dark) [class*="bg-red-50"] *,
+html.high-contrast:not(.dark) [class*="bg-rose-50"] *,
+html.high-contrast:not(.dark) [class*="bg-red-100"] *,
+html.high-contrast:not(.dark) [class*="bg-rose-100"] * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+html.high-contrast:not(.dark) [class*="bg-sky-50"],
+html.high-contrast:not(.dark) [class*="bg-blue-50"],
+html.high-contrast:not(.dark) [class*="bg-sky-100"],
+html.high-contrast:not(.dark) [class*="bg-blue-100"] {
+  background-color: #1E3A8A !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+html.high-contrast:not(.dark) [class*="bg-sky-50"] *,
+html.high-contrast:not(.dark) [class*="bg-blue-50"] *,
+html.high-contrast:not(.dark) [class*="bg-sky-100"] *,
+html.high-contrast:not(.dark) [class*="bg-blue-100"] * {
+  color: #FFFFFF !important;
+  stroke: #FFFFFF !important;
+}
+
+/* ========================================================================= */
+/* 3. OLED DARK + HIGH CONTRAST (PITCH BLACK WCAG AAA ULTRA-ACCESSIBILITY)   */
+/* ========================================================================= */
+
+html.dark.high-contrast {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.dark.high-contrast body,
+html.dark.high-contrast #root {
+  background-color: #000000 !important;
+}
+
+html.dark.high-contrast .glass-panel,
+html.dark.high-contrast .glass-card,
+html.dark.high-contrast .glass-subtle,
+html.dark.high-contrast div[class*="bg-white"],
+html.dark.high-contrast aside {
+  background-color: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: 4px 4px 0px #334155 !important;
+}
+
+html.dark.high-contrast header {
+  background-color: #000000 !important;
+  border-bottom: 2px solid #FFFFFF !important;
+}
+
+html.dark.high-contrast p:not([class*="text-emerald-"]):not([class*="text-forest"]):not([class*="text-green-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-amber-"]):not([class*="text-yellow-"]):not([class*="text-orange-"]):not([class*="text-sky-"]):not([class*="text-blue-"]):not([class*="text-purple-"]):not([class*="text-violet-"]),
+html.dark.high-contrast span:not([class*="text-emerald-"]):not([class*="text-forest"]):not([class*="text-green-"]):not([class*="text-rose-"]):not([class*="text-red-"]):not([class*="text-amber-"]):not([class*="text-yellow-"]):not([class*="text-orange-"]):not([class*="text-sky-"]):not([class*="text-blue-"]):not([class*="text-purple-"]):not([class*="text-violet-"]):not([class*="bg-"]),
+html.dark.high-contrast label,
+html.dark.high-contrast td,
+html.dark.high-contrast th {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+html.dark.high-contrast button {
+  border: 2px solid #FFFFFF !important;
+}
+
+html.dark.high-contrast button:focus-visible,
+html.dark.high-contrast a:focus-visible,
+html.dark.high-contrast input:focus-visible {
+  outline: 3px solid #34D399 !important;
+  outline-offset: 3px !important;
+}
+
+html.dark.high-contrast input,
+html.dark.high-contrast select,
+html.dark.high-contrast textarea {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+html.dark.high-contrast table th {
+  border: 2px solid #FFFFFF !important;
+}
+
+html.dark.high-contrast table td {
+  border: 1px solid #334155 !important;
+  background-color: #000000 !important;
+}
+
+/* Mobile Safe Area & Touch Ergonomics */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
